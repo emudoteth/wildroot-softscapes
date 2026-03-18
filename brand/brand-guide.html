@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WildRoot Softscapes — Brand Guide</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #f5f0e8; color: #1c1a12; line-height: 1.6; }
+  h1, h2, h3 { font-weight: 700; }
+  .section { max-width: 960px; margin: 0 auto; padding: 3rem 2rem; border-bottom: 1px solid #d8cdb8; }
+  .section:last-child { border-bottom: none; }
+  .label { font-family: Arial, sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6b5c42; margin-bottom: 0.5rem; display: block; }
+  .tag { font-family: Arial, sans-serif; font-size: 0.7rem; }
+
+  /* Header */
+  .brand-header { background: #1c3a0a; padding: 3rem 2rem; text-align: center; }
+  .brand-header h1 { color: #f5f0e8; font-size: 2.5rem; letter-spacing: -0.02em; }
+  .brand-header p { color: #8faa6b; font-size: 1rem; letter-spacing: 0.15em; font-family: Arial, sans-serif; margin-top: 0.5rem; }
+
+  /* Logo preview */
+  .logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+  .logo-box { border-radius: 12px; padding: 2.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+  .logo-box.light { background: #f5f0e8; border: 1px solid #d8cdb8; }
+  .logo-box.dark  { background: #1c3a0a; }
+  .logo-box.soil  { background: #2c1a08; }
+  .logo-box span  { font-family: Arial, sans-serif; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .logo-box.light span { color: #9a8870; }
+  .logo-box.dark span, .logo-box.soil span { color: rgba(255,255,255,0.4); }
+
+  /* Colors */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .swatch { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .swatch-color { height: 80px; }
+  .swatch-info { background: white; padding: 0.6rem 0.75rem; }
+  .swatch-name { font-size: 0.78rem; font-weight: 700; display: block; }
+  .swatch-hex  { font-family: monospace; font-size: 0.7rem; color: #666; }
+  .swatch-use  { font-family: Arial, sans-serif; font-size: 0.62rem; color: #888; margin-top: 2px; display: block; }
+
+  /* Typography */
+  .type-row { margin-top: 1.25rem; padding: 1.25rem; background: white; border-radius: 10px; border: 1px solid #e8e0d0; }
+  .type-row h3 { font-size: 0.7rem; font-family: Arial, sans-serif; color: #9a8870; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+
+  /* Image prompts */
+  .prompt-card { background: white; border: 1px solid #e0d5c5; border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; }
+  .prompt-card h3 { font-size: 0.88rem; margin-bottom: 0.5rem; color: #2d5016; }
+  .prompt-text { font-family: monospace; font-size: 0.78rem; background: #f5f0e8; border-radius: 6px; padding: 0.75rem; line-height: 1.6; color: #3a2e1a; white-space: pre-wrap; }
+  .copy-hint { font-family: Arial, sans-serif; font-size: 0.65rem; color: #aaa; margin-top: 0.4rem; }
+
+  /* Usage */
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+  .do   { background: #f0f8ec; border: 1px solid #b8daa8; border-radius: 10px; padding: 1rem; }
+  .dont { background: #fdf0f0; border: 1px solid #f0c0c0; border-radius: 10px; padding: 1rem; }
+  .do h4, .dont h4 { font-family: Arial, sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .do h4 { color: #2d6b1a; }
+  .dont h4 { color: #c83030; }
+  ul { padding-left: 1.2rem; }
+  li { font-family: Arial, sans-serif; font-size: 0.8rem; margin-bottom: 0.3rem; color: #4a3a2a; }
+</style>
+</head>
+<body>
+
+<div class="brand-header">
+  <h1>WildRoot Softscapes</h1>
+  <p>BRAND GUIDE · CENTRAL OHIO NATIVE LANDSCAPES</p>
+</div>
+
+<!-- LOGO -->
+<div class="section">
+  <span class="label">Primary Logo</span>
+  <p style="font-family:Arial,sans-serif;font-size:0.85rem;color:#6b5c42;margin-bottom:1.5rem;">
+    The WildRoot mark combines a purple coneflower (Echinacea — Ohio's signature native) with a visible root system. Above ground: color and life. Below ground: what holds everything together. The wordmark is set in a confident serif to signal craft and permanence.
+  </p>
+  <div class="logo-grid">
+    <div class="logo-box light">
+      <img src="logo-primary.svg" width="320" alt="WildRoot Softscapes logo"/>
+      <span>On light / white backgrounds</span>
+    </div>
+    <div class="logo-box dark">
+      <img src="logo-primary.svg" width="320" style="filter:brightness(0) invert(1)" alt="WildRoot Softscapes logo reversed"/>
+      <span>On dark green (inverted)</span>
+    </div>
+    <div class="logo-box soil">
+      <img src="logo-primary.svg" width="320" style="filter:brightness(1.15) sepia(0.2)" alt="WildRoot Softscapes logo on soil"/>
+      <span>On soil / warm dark backgrounds</span>
+    </div>
+  </div>
+</div>
+
+<!-- COLORS -->
+<div class="section">
+  <span class="label">Color Palette</span>
+  <p style="font-family:Arial,sans-serif;font-size:0.85rem;color:#6b5c42;margin-bottom:1rem;">
+    All colors are drawn from Ohio's native prairies, forests, and wetlands. Never use more than 3 together.
+  </p>
+  <div class="color-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1c3a0a"></div>
+      <div class="swatch-info">
+        <span class="swatch-name" style="color:#1c3a0a">Forest Deep</span>
+        <span class="swatch-hex">#1c3a0a</span>
+        <span class="swatch-use">Primary brand / headers</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#2d5016"></div>
+      <div class="swatch-info">
+        <span class="swatch-name" style="color:#2d5016">Prairie Green</span>
+        <span class="swatch-hex">#2d5016</span>
+        <span class="swatch-use">Body / secondary text</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#4a7c2f"></div>
+      <div class="swatch-info">
+        <span class="swatch-name" style="color:#4a7c2f">Leaf Green</span>
+        <span class="swatch-hex">#4a7c2f</span>
+        <span class="swatch-use">Accents / icons</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#8faa6b"></div>
+      <div class="swatch-info">
+        <span class="swatch-name" style="color:#8faa6b">Sage</span>
+        <span class="swatch-hex">#8faa6b</span>
+        <span class="swatch-use">Light backgrounds / dividers</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#e8a020"></div>
+      <div class="swatch-info">
+        <span class="swatch-name" style="color:#c8880a">Prairie Gold</span>
+        <span class="swatch-hex">#e8a020</span>
+        <span class="swatch-use">Black-eyed Susan / highlights</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#c8689a"></div>
+      <div class="swatch-info">
+        <span class="swatch-name" style="color:#a84878">Coneflower</span>
+        <span class="swatch-hex">#c8689a</span>
+        <span class="swatch-use">Accent / seasonal emphasis</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#6b3d1e"></div>
+      <div class="swatch-info">
+        <span class="swatch-name" style="color:#6b3d1e">Rich Soil</span>
+        <span class="swatch-hex">#6b3d1e</span>
+        <span class="swatch-use">Roots / earthy details</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#f5f0e8"></div>
+      <div class="swatch-info">
+        <span class="swatch-name" style="color:#9a8870">Limestone</span>
+        <span class="swatch-hex">#f5f0e8</span>
+        <span class="swatch-use">Page backgrounds</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TYPOGRAPHY -->
+<div class="section">
+  <span class="label">Typography</span>
+  <div class="type-row">
+    <h3>Display / Headlines — Georgia (or Playfair Display)</h3>
+    <p style="font-family:Georgia,serif;font-size:2.2rem;color:#1c3a0a;line-height:1.1;margin-top:0.5rem;">
+      Where the wild things grow.
+    </p>
+  </div>
+  <div class="type-row" style="margin-top:1rem;">
+    <h3>Subheadings — Georgia Italic</h3>
+    <p style="font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:#2d5016;margin-top:0.5rem;">
+      Native plants, deep roots, lasting beauty.
+    </p>
+  </div>
+  <div class="type-row" style="margin-top:1rem;">
+    <h3>Body / UI — Arial or Raleway 400/600</h3>
+    <p style="font-family:Arial,sans-serif;font-size:0.92rem;color:#4a3a2a;margin-top:0.5rem;line-height:1.7;">
+      WildRoot Softscapes designs and installs native plant landscapes across Central Ohio. We replace water-hungry lawns with thriving ecosystems that support local pollinators, resist drought, and look beautiful year-round.
+    </p>
+  </div>
+  <div class="type-row" style="margin-top:1rem;">
+    <h3>Labels / Tags — Arial 700, all caps, tracked</h3>
+    <p style="font-family:Arial,sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#6b3d1e;margin-top:0.5rem;">
+      NATIVE PLANT DESIGN · CENTRAL OHIO
+    </p>
+  </div>
+</div>
+
+<!-- IMAGE PROMPTS -->
+<div class="section">
+  <span class="label">AI Image Generation Prompts</span>
+  <p style="font-family:Arial,sans-serif;font-size:0.85rem;color:#6b5c42;margin-bottom:1.5rem;">
+    Use these prompts in <strong>Midjourney</strong>, <strong>DALL-E 3</strong>, or <strong>Adobe Firefly</strong> to generate hero images and marketing assets. Add <code>--ar 16:9</code> for wide/hero shots, <code>--ar 1:1</code> for social squares.
+  </p>
+
+  <div class="prompt-card">
+    <h3>🌸 Hero — Native Garden at a Home</h3>
+    <div class="prompt-text">A lush native plant garden surrounding a craftsman-style home in Central Ohio, golden hour lighting, purple coneflowers (Echinacea purpurea) and black-eyed Susans (Rudbeckia) in full bloom, little bluestem grasses catching warm light, curved naturalistic bed edges, stone pathway, no lawn, bees and butterflies visible, photorealistic, Canon 5D, 35mm, shallow depth of field --ar 16:9 --v 6.1</div>
+    <p class="copy-hint">→ Use as website hero, print banners, vehicle wrap backgrounds</p>
+  </div>
+
+  <div class="prompt-card">
+    <h3>🦋 Pollinator Garden Close-up</h3>
+    <div class="prompt-text">Macro photograph of a monarch butterfly on a purple coneflower in an Ohio native garden, soft bokeh background of golden grasses and wildflowers, late afternoon sunlight, rich saturated colors, National Geographic style, photorealistic --ar 3:2 --v 6.1</div>
+    <p class="copy-hint">→ Social media, service cards, email headers</p>
+  </div>
+
+  <div class="prompt-card">
+    <h3>🏡 Front Yard Transformation — No Lawn</h3>
+    <div class="prompt-text">Before-and-after style: beautiful front yard with zero lawn replaced entirely by native Ohio wildflowers and ornamental grasses, craftsman home exterior, curb appeal, mulched naturalistic beds, butterfly weed (Asclepias tuberosa) in vivid orange, goldenrod, wild bergamot, welcoming stone path to front door, summer afternoon, photorealistic --ar 16:9 --v 6.1</div>
+    <p class="copy-hint">→ Service page hero, Google Business photos</p>
+  </div>
+
+  <div class="prompt-card">
+    <h3>🌾 Prairie Planting by a Fence</h3>
+    <div class="prompt-text">A naturalistic native prairie planting along a wooden privacy fence in a suburban Ohio backyard, little bluestem grass, ironweed, tall goldenrod, cardinal flowers in red, layered heights creating visual depth, dew on leaves, morning light, editorial landscape photography style, photorealistic --ar 16:9 --v 6.1</div>
+    <p class="copy-hint">→ Instagram, service detail pages</p>
+  </div>
+
+  <div class="prompt-card">
+    <h3>🤲 Hands-On Installation</h3>
+    <div class="prompt-text">Landscaper's hands planting a native coneflower plant into rich dark Ohio soil, fresh mulch around the plant, worn work gloves, warm natural light, shallow depth of field, editorial documentary photography, authentic and earthy feel --ar 4:5 --v 6.1</div>
+    <p class="copy-hint">→ About page, social "process" posts</p>
+  </div>
+
+  <div class="prompt-card">
+    <h3>❄️ Winter Interest — Four-Season Beauty</h3>
+    <div class="prompt-text">Native plant garden in winter with seed heads of Echinacea and rudbeckia covered in light snow, little bluestem grass in warm copper tones against white snow, Ohio suburban home softly blurred in background, peaceful minimalist beauty, fine art photography --ar 16:9 --v 6.1</div>
+    <p class="copy-hint">→ Seasonal social content, "Why native plants" educational posts</p>
+  </div>
+</div>
+
+<!-- VOICE & TONE -->
+<div class="section">
+  <span class="label">Voice & Tone</span>
+  <div class="do-dont">
+    <div class="do">
+      <h4>✓ Do</h4>
+      <ul>
+        <li>Knowledgeable but never condescending</li>
+        <li>Reference Ohio ecology and local species by name</li>
+        <li>Talk about long-term outcomes (drought resistance, wildlife habitat, lower maintenance)</li>
+        <li>Celebrate the wildness — "naturalistic" not "messy"</li>
+        <li>Education-first: explain <em>why</em> natives matter</li>
+        <li>Honest about what works in Central Ohio's clay soils</li>
+      </ul>
+    </div>
+    <div class="dont">
+      <h4>✗ Don't</h4>
+      <ul>
+        <li>Use green corporate jargon ("eco-solutions")</li>
+        <li>Make it feel like a lecture</li>
+        <li>Show perfectly manicured, symmetrical beds</li>
+        <li>Promise unrealistic results</li>
+        <li>Ignore cost concerns — be upfront</li>
+        <li>Generic stock photos of tropical plants</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem;background:white;border-radius:10px;padding:1.25rem;border:1px solid #e0d5c5;">
+    <span class="label">Sample Taglines</span>
+    <ul style="margin-top:0.5rem;">
+      <li>"Rooted in Ohio. Wilder by design."</li>
+      <li>"Your yard, rewilded."</li>
+      <li>"We plant what belongs here."</li>
+      <li>"Beautiful landscapes that earn their keep."</li>
+      <li>"Less lawn. More life."</li>
+    </ul>
+  </div>
+</div>
+
+<!-- OHIO NATIVE PLANTS REFERENCE -->
+<div class="section">
+  <span class="label">Ohio Native Plant Reference</span>
+  <p style="font-family:Arial,sans-serif;font-size:0.85rem;color:#6b5c42;margin-bottom:1rem;">
+    These are the stars of your portfolio. Feature them by name — clients love knowing what they're getting.
+  </p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.75rem;">
+    <div style="background:white;border-radius:8px;padding:0.85rem;border-left:4px solid #c8689a;border:1px solid #ede5d8;border-left:4px solid #c8689a;">
+      <strong style="font-size:0.85rem;">Purple Coneflower</strong><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;font-style:italic;color:#888;">Echinacea purpurea</span><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;color:#6b5c42;">Jun–Sep · Full sun · Drought tolerant</span>
+    </div>
+    <div style="background:white;border-radius:8px;padding:0.85rem;border-left:4px solid #e8a020;border:1px solid #ede5d8;border-left:4px solid #e8a020;">
+      <strong style="font-size:0.85rem;">Black-Eyed Susan</strong><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;font-style:italic;color:#888;">Rudbeckia hirta</span><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;color:#6b5c42;">Jun–Oct · Full sun · Self-seeding</span>
+    </div>
+    <div style="background:white;border-radius:8px;padding:0.85rem;border:1px solid #ede5d8;border-left:4px solid #ff6b35;">
+      <strong style="font-size:0.85rem;">Butterfly Weed</strong><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;font-style:italic;color:#888;">Asclepias tuberosa</span><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;color:#6b5c42;">Jun–Aug · Full sun · Monarch host</span>
+    </div>
+    <div style="background:white;border-radius:8px;padding:0.85rem;border:1px solid #ede5d8;border-left:4px solid #7b68ee;">
+      <strong style="font-size:0.85rem;">Wild Bergamot</strong><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;font-style:italic;color:#888;">Monarda fistulosa</span><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;color:#6b5c42;">Jul–Sep · Sun/Part shade · Fragrant</span>
+    </div>
+    <div style="background:white;border-radius:8px;padding:0.85rem;border:1px solid #ede5d8;border-left:4px solid #c0392b;">
+      <strong style="font-size:0.85rem;">Cardinal Flower</strong><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;font-style:italic;color:#888;">Lobelia cardinalis</span><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;color:#6b5c42;">Jul–Sep · Part shade · Hummingbirds</span>
+    </div>
+    <div style="background:white;border-radius:8px;padding:0.85rem;border:1px solid #ede5d8;border-left:4px solid #8faa6b;">
+      <strong style="font-size:0.85rem;">Little Bluestem</strong><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;font-style:italic;color:#888;">Schizachyrium scoparium</span><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;color:#6b5c42;">Year-round interest · Copper winter color</span>
+    </div>
+    <div style="background:white;border-radius:8px;padding:0.85rem;border:1px solid #ede5d8;border-left:4px solid #f1c40f;">
+      <strong style="font-size:0.85rem;">Ohio Goldenrod</strong><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;font-style:italic;color:#888;">Solidago ohioensis</span><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;color:#6b5c42;">Aug–Oct · Full sun · Wildlife magnet</span>
+    </div>
+    <div style="background:white;border-radius:8px;padding:0.85rem;border:1px solid #ede5d8;border-left:4px solid #6b3d1e;">
+      <strong style="font-size:0.85rem;">Prairie Dropseed</strong><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;font-style:italic;color:#888;">Sporobolus heterolepis</span><br>
+      <span style="font-family:Arial,sans-serif;font-size:0.72rem;color:#6b5c42;">Fragrant · Low maintenance edging grass</span>
+    </div>
+  </div>
+</div>
+
+<footer style="background:#1c3a0a;color:#8faa6b;text-align:center;padding:1.5rem;font-family:Arial,sans-serif;font-size:0.75rem;letter-spacing:0.05em;">
+  WILDROOT SOFTSCAPES · BRAND GUIDE · CENTRAL OHIO NATIVE LANDSCAPES
+</footer>
+</body>
+</html>

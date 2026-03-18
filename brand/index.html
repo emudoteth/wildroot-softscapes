@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WildRoot Softscapes — Native Landscapes · Central Ohio</title>
+<meta name="description" content="WildRoot Softscapes designs and installs native plant landscapes across Central Ohio. Less lawn. More life.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest:   #1c3a0a;
+    --prairie:  #2d5016;
+    --leaf:     #4a7c2f;
+    --sage:     #8faa6b;
+    --gold:     #e8a020;
+    --cone:     #c8689a;
+    --soil:     #6b3d1e;
+    --stone:    #f5f0e8;
+    --radius:   12px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: var(--stone); color: #1c1a12; line-height: 1.65; }
+  img  { display: block; max-width: 100%; }
+  a    { color: inherit; text-decoration: none; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+    background: rgba(28,58,10,0.96); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(143,170,107,0.2);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 0.6rem; }
+  .nav-brand svg { flex-shrink: 0; }
+  .nav-brand-text { line-height: 1; }
+  .nav-brand-text .name { font-size: 1.1rem; font-weight: 700; color: var(--stone); letter-spacing: -0.01em; }
+  .nav-brand-text .sub  { font-family: Arial, sans-serif; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); }
+  .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+  .nav-links a { font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; color: rgba(245,240,232,0.75); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--forest); font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: 700; padding: 0.45rem 1rem; border-radius: 6px; transition: background 0.2s; }
+  .nav-cta:hover { background: #f0b030; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; height: 100vh; min-height: 600px;
+    display: flex; align-items: flex-end;
+    background: url('hero-garden.png') center center / cover no-repeat;
+  }
+  .hero::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.05) 0%,
+      rgba(0,0,0,0.08) 40%,
+      rgba(10,30,5,0.72) 75%,
+      rgba(10,30,5,0.88) 100%
+    );
+  }
+  .hero-content {
+    position: relative; z-index: 1;
+    padding: 0 3rem 4.5rem; max-width: 720px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(232,160,32,0.18); border: 1px solid rgba(232,160,32,0.4);
+    border-radius: 99px; padding: 4px 14px; margin-bottom: 1.25rem;
+    font-family: Arial, sans-serif; font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold);
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700; line-height: 1.08; letter-spacing: -0.025em;
+    color: #fff; margin-bottom: 1rem;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .hero h1 em { font-style: italic; color: var(--sage); }
+  .hero p {
+    font-size: 1.05rem; color: rgba(245,240,232,0.82); margin-bottom: 2rem;
+    max-width: 520px; line-height: 1.65; text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+  }
+  .hero-buttons { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--forest);
+    font-family: Arial, sans-serif; font-size: 0.88rem; font-weight: 800;
+    padding: 0.8rem 1.75rem; border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(232,160,32,0.35);
+    transition: transform 0.15s, background 0.2s;
+  }
+  .btn-primary:hover { background: #f0b030; transform: translateY(-1px); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.12); color: #fff;
+    font-family: Arial, sans-serif; font-size: 0.88rem; font-weight: 600;
+    padding: 0.8rem 1.75rem; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(8px); transition: background 0.2s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+  /* ── SHARED ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1060px; margin: 0 auto; }
+  .section-label {
+    font-family: Arial, sans-serif; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--leaf);
+    display: block; margin-bottom: 0.65rem;
+  }
+  .section-title { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.15; color: var(--forest); margin-bottom: 1rem; }
+  .section-sub { font-size: 1rem; color: #5a4a30; max-width: 580px; line-height: 1.7; }
+
+  /* ── STATS BAR ── */
+  .stats { background: var(--forest); padding: 2rem; }
+  .stats-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; text-align: center; }
+  .stat-num { font-size: 2.2rem; font-weight: 700; color: var(--gold); display: block; }
+  .stat-label { font-family: Arial, sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sage); margin-top: 0.25rem; }
+
+  /* ── SERVICES ── */
+  .services { background: white; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+  .service-card {
+    background: var(--stone); border: 1px solid #e0d5c5; border-radius: var(--radius);
+    padding: 1.4rem; transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+  .service-card:hover { border-color: var(--leaf); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(44,80,22,0.1); }
+  .service-icon { font-size: 1.8rem; margin-bottom: 0.65rem; }
+  .service-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--forest); margin-bottom: 0.4rem; }
+  .service-card p { font-family: Arial, sans-serif; font-size: 0.78rem; color: #6b5c42; line-height: 1.55; }
+
+  /* ── WHY NATIVE ── */
+  .why { background: var(--stone); }
+  .why-split { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; margin-top: 2.5rem; }
+  .why-img { border-radius: 16px; overflow: hidden; box-shadow: 0 16px 48px rgba(28,58,10,0.2); }
+  .why-img img { width: 100%; height: 480px; object-fit: cover; object-position: center 30%; }
+  .why-list { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  .why-list li { display: flex; gap: 0.85rem; align-items: flex-start; }
+  .why-list li .icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .why-list li strong { display: block; font-size: 0.88rem; color: var(--forest); margin-bottom: 0.2rem; }
+  .why-list li span { font-family: Arial, sans-serif; font-size: 0.78rem; color: #6b5c42; line-height: 1.5; }
+
+  /* ── PROCESS ── */
+  .process { background: var(--forest); color: var(--stone); }
+  .process .section-title { color: var(--stone); }
+  .process .section-sub { color: rgba(245,240,232,0.65); }
+  .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; margin-top: 3rem; background: rgba(255,255,255,0.08); border-radius: var(--radius); overflow: hidden; }
+  .process-step { padding: 2rem 1.5rem; background: rgba(28,58,10,0.6); position: relative; }
+  .step-num { font-size: 2.5rem; font-weight: 700; color: rgba(232,160,32,0.3); line-height: 1; margin-bottom: 0.75rem; }
+  .process-step h3 { font-size: 0.92rem; color: var(--stone); margin-bottom: 0.5rem; }
+  .process-step p { font-family: Arial, sans-serif; font-size: 0.76rem; color: rgba(245,240,232,0.6); line-height: 1.55; }
+
+  /* ── PLANTS ── */
+  .plants { background: white; }
+  .plants-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 0.75rem; margin-top: 2.5rem; }
+  .plant-card { border-radius: 10px; overflow: hidden; border: 1px solid #e0d5c5; }
+  .plant-color { height: 6px; }
+  .plant-info { padding: 0.85rem; }
+  .plant-name { font-size: 0.85rem; font-weight: 700; color: var(--forest); display: block; margin-bottom: 2px; }
+  .plant-sci  { font-style: italic; font-size: 0.68rem; color: #999; display: block; margin-bottom: 5px; }
+  .plant-meta { font-family: Arial, sans-serif; font-size: 0.68rem; color: #6b5c42; }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--prairie), var(--forest));
+    text-align: center; padding: 5rem 2rem;
+  }
+  .cta-banner h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); color: white; margin-bottom: 0.75rem; font-weight: 700; }
+  .cta-banner p { color: rgba(245,240,232,0.72); font-size: 1rem; max-width: 500px; margin: 0 auto 2.25rem; line-height: 1.65; }
+
+  /* ── FORM ── */
+  .estimate-form { background: white; border-radius: var(--radius); padding: 2.5rem; margin-top: 2.5rem; border: 1px solid #e0d5c5; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { font-family: Arial, sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soil); }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 1.5px solid #d8cdb8; border-radius: 8px;
+    padding: 0.65rem 0.9rem; font-family: Georgia, serif; font-size: 0.88rem;
+    color: #1c1a12; background: var(--stone); outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--leaf); background: white; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    margin-top: 1.25rem; width: 100%;
+    background: var(--forest); color: white;
+    font-family: Arial, sans-serif; font-size: 0.9rem; font-weight: 700;
+    padding: 0.9rem; border: none; border-radius: 8px; cursor: pointer;
+    letter-spacing: 0.04em; transition: background 0.2s;
+  }
+  .form-submit:hover { background: var(--prairie); }
+  .form-success { display: none; text-align: center; padding: 2rem; color: var(--forest); }
+  .form-success .check { font-size: 2.5rem; margin-bottom: 0.75rem; }
+  @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+  /* ── FOOTER ── */
+  footer { background: #0e2205; color: rgba(245,240,232,0.55); font-family: Arial, sans-serif; font-size: 0.75rem; text-align: center; padding: 2rem; letter-spacing: 0.04em; }
+  footer strong { color: var(--sage); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-content { padding: 0 1.5rem 3rem; }
+    .why-split { grid-template-columns: 1fr; gap: 2rem; }
+    .why-img img { height: 300px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2.1rem; }
+    .process-steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <!-- Inline coneflower mark -->
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="17" y1="20" x2="17" y2="34" stroke="#6b3d1e" stroke-width="1.5"/>
+      <path d="M17 24 Q10 26 7 32" stroke="#6b3d1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <path d="M17 24 Q24 26 27 32" stroke="#6b3d1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <line x1="17" y1="20" x2="17" y2="6" stroke="#4a7c2f" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M17 15 Q10 12 9 6 Q15 9 17 15" fill="#4a7c2f" opacity="0.85"/>
+      <path d="M17 11 Q24 8 25 2 Q19 5 17 11" fill="#4a7c2f" opacity="0.85"/>
+      <g transform="translate(17,6)">
+        <ellipse cx="0" cy="-5" rx="2" ry="4.5" fill="#c8689a" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-5" rx="2" ry="4.5" fill="#b85888" transform="rotate(51.4)"/>
+        <ellipse cx="0" cy="-5" rx="2" ry="4.5" fill="#c8689a" transform="rotate(102.8)"/>
+        <ellipse cx="0" cy="-5" rx="2" ry="4.5" fill="#b85888" transform="rotate(154.2)"/>
+        <ellipse cx="0" cy="-5" rx="2" ry="4.5" fill="#c8689a" transform="rotate(205.6)"/>
+        <ellipse cx="0" cy="-5" rx="2" ry="4.5" fill="#b85888" transform="rotate(257)"/>
+        <ellipse cx="0" cy="-5" rx="2" ry="4.5" fill="#c8689a" transform="rotate(308.4)"/>
+        <circle cx="0" cy="0" r="3.5" fill="#3d2008"/>
+        <circle cx="0" cy="0" r="2.5" fill="#5c3010"/>
+        <circle cx="-0.8" cy="-0.8" r="0.5" fill="#e8a020"/>
+        <circle cx="0.8" cy="-0.8" r="0.5" fill="#e8a020"/>
+        <circle cx="0" cy="0.9"  r="0.5" fill="#e8a020"/>
+      </g>
+    </svg>
+    <div class="nav-brand-text">
+      <div class="name">WildRoot</div>
+      <div class="sub">Softscapes</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#why">Why Native</a>
+    <a href="#process">Our Process</a>
+    <a href="#plants">Plant Guide</a>
+    <a href="#contact" class="nav-cta">Get a Consult</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">🌿 Central Ohio Native Landscapes</div>
+    <h1>Your yard,<br><em>rewilded.</em></h1>
+    <p>We design and install native plant landscapes that thrive in Ohio's soil, feed local wildlife, and look beautiful from your first spring bloom through the last days of winter.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Get a Free Consult →</a>
+      <a href="#services" class="btn-ghost">See Our Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div>
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Ohio Native Species</span>
+    </div>
+    <div>
+      <span class="stat-num">70%</span>
+      <span class="stat-label">Less Water Than Lawn</span>
+    </div>
+    <div>
+      <span class="stat-num">3×</span>
+      <span class="stat-label">More Pollinators</span>
+    </div>
+    <div>
+      <span class="stat-num">Central</span>
+      <span class="stat-label">Ohio Focused</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <span class="section-label">What We Do</span>
+    <h2 class="section-title">Every service, rooted in nature.</h2>
+    <p class="section-sub">Whether you're starting from scratch or refreshing an existing space, we meet you where your yard is and help it become what it was always meant to be.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌱</div>
+        <h3>Native Plant Design & Installation</h3>
+        <p>Custom planting plans built around your site's light, soil, and drainage — featuring species that belong in Ohio.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪵</div>
+        <h3>Mulch Installation</h3>
+        <p>Natural, locally-sourced mulch that suppresses weeds, holds moisture, and feeds your soil as it breaks down.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌿</div>
+        <h3>New Plant Beds</h3>
+        <p>We'll carve out beds with naturalistic edges, prep the soil, and fill them with plants ready to thrive for decades.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✂️</div>
+        <h3>Bed Cleanup & Refresh</h3>
+        <p>Spring and fall cleanup, cutbacks, top-dressing, and plant edits to keep your landscape looking its best every season.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌳</div>
+        <h3>Shrub & Tree Planting</h3>
+        <p>Native trees and shrubs for structure, privacy, and year-round wildlife habitat — right-sized for your property.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌾</div>
+        <h3>Lawn Replacement</h3>
+        <p>Replace water-hungry turf with native meadow seeding, no-mow groundcovers, or naturalistic grass mixes.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧭</div>
+        <h3>Guidance Consultation</h3>
+        <p>Not sure where to start? We'll walk your property with you and build a roadmap at any budget.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NATIVE -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-split">
+      <div class="why-img">
+        <img src="fence-border.png" alt="Native backyard border with goldenrod, cardinal flowers, ornamental grasses and ironweed along a wooden fence"/>
+      </div>
+      <div>
+        <span class="section-label">Why Native Plants</span>
+        <h2 class="section-title">Plants that earn their keep.</h2>
+        <p class="section-sub">A native landscape isn't just beautiful — it's working. Every plant is doing a job: feeding pollinators, filtering rainwater, building soil, and providing shelter.</p>
+        <ul class="why-list">
+          <li>
+            <span class="icon">🦋</span>
+            <div><strong>Supports Local Wildlife</strong><span>Native plants feed the specific insects, birds, and pollinators that evolved alongside them. A native yard can support up to 35× more wildlife than a conventional lawn.</span></div>
+          </li>
+          <li>
+            <span class="icon">💧</span>
+            <div><strong>Dramatically Less Water</strong><span>Once established, most Ohio natives are completely drought-tolerant. No irrigation system required — they know how to survive our summers.</span></div>
+          </li>
+          <li>
+            <span class="icon">🛠️</span>
+            <div><strong>Lower Long-Term Maintenance</strong><span>Natives grow where they belong. That means fewer pest problems, less fertilizer, and no constant intervention to keep them alive.</span></div>
+          </li>
+          <li>
+            <span class="icon">❄️</span>
+            <div><strong>Year-Round Beauty</strong><span>Ohio natives offer spring blooms, summer color, fall seed heads, and winter structure. Your yard looks intentional in every season.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <span class="section-label" style="color:var(--sage)">How It Works</span>
+    <h2 class="section-title">Simple start to finish.</h2>
+    <p class="section-sub">Most clients go from first conversation to finished install in 2–6 weeks depending on scope and season.</p>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <h3>Site Consultation</h3>
+        <p>We walk your property together, assess light, soil, drainage, and talk about what you're hoping to create.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <h3>Custom Design</h3>
+        <p>You receive a planting plan with species selections, layout, and a clear estimate before any work begins.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <h3>Installation</h3>
+        <p>Our crew prepares the site, installs plants correctly, and mulches everything to get your landscape off to a strong start.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <h3>Follow-Up Care</h3>
+        <p>We check in after 30 days, answer questions, and offer seasonal maintenance if you'd like ongoing support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANTS -->
+<section class="plants" id="plants">
+  <div class="container">
+    <span class="section-label">Ohio Native Palette</span>
+    <h2 class="section-title">The plants we love to work with.</h2>
+    <p class="section-sub">These are Ohio's stars — the plants your grandparents' grandparents would have recognized in the fields and woods of Central Ohio.</p>
+    <div class="plants-grid">
+      <div class="plant-card">
+        <div class="plant-color" style="background:#c8689a"></div>
+        <div class="plant-info">
+          <span class="plant-name">Purple Coneflower</span>
+          <span class="plant-sci">Echinacea purpurea</span>
+          <span class="plant-meta">Jun–Sep · Full sun · Drought tolerant</span>
+        </div>
+      </div>
+      <div class="plant-card">
+        <div class="plant-color" style="background:#e8a020"></div>
+        <div class="plant-info">
+          <span class="plant-name">Black-Eyed Susan</span>
+          <span class="plant-sci">Rudbeckia hirta</span>
+          <span class="plant-meta">Jun–Oct · Full sun · Self-seeding</span>
+        </div>
+      </div>
+      <div class="plant-card">
+        <div class="plant-color" style="background:#ff6b35"></div>
+        <div class="plant-info">
+          <span class="plant-name">Butterfly Weed</span>
+          <span class="plant-sci">Asclepias tuberosa</span>
+          <span class="plant-meta">Jun–Aug · Full sun · Monarch host</span>
+        </div>
+      </div>
+      <div class="plant-card">
+        <div class="plant-color" style="background:#9b7bbf"></div>
+        <div class="plant-info">
+          <span class="plant-name">Wild Bergamot</span>
+          <span class="plant-sci">Monarda fistulosa</span>
+          <span class="plant-meta">Jul–Sep · Sun/Shade · Fragrant</span>
+        </div>
+      </div>
+      <div class="plant-card">
+        <div class="plant-color" style="background:#c0392b"></div>
+        <div class="plant-info">
+          <span class="plant-name">Cardinal Flower</span>
+          <span class="plant-sci">Lobelia cardinalis</span>
+          <span class="plant-meta">Jul–Sep · Part shade · Hummingbirds</span>
+        </div>
+      </div>
+      <div class="plant-card">
+        <div class="plant-color" style="background:#8faa6b"></div>
+        <div class="plant-info">
+          <span class="plant-name">Little Bluestem</span>
+          <span class="plant-sci">Schizachyrium scoparium</span>
+          <span class="plant-meta">Year-round · Copper winter color</span>
+        </div>
+      </div>
+      <div class="plant-card">
+        <div class="plant-color" style="background:#f1c40f"></div>
+        <div class="plant-info">
+          <span class="plant-name">Ohio Goldenrod</span>
+          <span class="plant-sci">Solidago ohioensis</span>
+          <span class="plant-meta">Aug–Oct · Full sun · Wildlife magnet</span>
+        </div>
+      </div>
+      <div class="plant-card">
+        <div class="plant-color" style="background:#6b3d1e"></div>
+        <div class="plant-info">
+          <span class="plant-name">Prairie Dropseed</span>
+          <span class="plant-sci">Sporobolus heterolepis</span>
+          <span class="plant-meta">Fragrant · Low-maintenance edging</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA + FORM -->
+<section class="cta-banner" id="contact" style="padding-bottom:3rem">
+  <div class="container">
+    <h2>Ready to rewild your yard?</h2>
+    <p>Free estimates for Central Ohio homeowners. Fill out the form below or give us a call — we'll get back to you within one business day.</p>
+    <div style="display:flex;gap:0.85rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem">
+      <a href="tel:+16145948932" class="btn-primary">📞 (614) 594-8932</a>
+    </div>
+
+    <!-- Estimate Form -->
+    <div class="estimate-form" style="max-width:680px;margin:0 auto">
+      <h3 style="font-size:1.1rem;color:var(--forest);margin-bottom:0.3rem">Get a Free Estimate</h3>
+      <p style="font-family:Arial,sans-serif;font-size:0.8rem;color:#6b5c42;margin-bottom:1.5rem">No pressure. We'll review your project and reach out to schedule a site visit.</p>
+
+      <form id="estimateForm" onsubmit="submitForm(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="fname" placeholder="Jane" required>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="lname" placeholder="Smith" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="(614) 555-0100">
+          </div>
+          <div class="form-group">
+            <label for="city">City / Area</label>
+            <input type="text" id="city" name="city" placeholder="Columbus, Westerville, etc." required>
+          </div>
+          <div class="form-group">
+            <label for="service">Service Interested In</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Select a service…</option>
+              <option>Native Plant Design & Installation</option>
+              <option>Mulch Installation</option>
+              <option>New Plant Beds</option>
+              <option>Bed Cleanup / Refresh</option>
+              <option>Shrub or Tree Planting</option>
+              <option>Lawn Replacement</option>
+              <option>Not Sure / Need Guidance</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="details">Tell us about your project</label>
+            <textarea id="details" name="details" placeholder="Describe your yard, what you're hoping to change, any existing plants you want to keep, rough square footage if you know it…"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="form-submit">Send My Free Estimate Request →</button>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <div class="check">🌿</div>
+        <strong style="font-size:1rem;color:var(--forest)">Got it — we'll be in touch soon!</strong>
+        <p style="font-family:Arial,sans-serif;font-size:0.82rem;color:#6b5c42;margin-top:0.5rem">We typically respond within one business day. In the meantime, feel free to call or text us at <a href="tel:+16145948932" style="color:var(--leaf)">(614) 594-8932</a>.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:2rem;font-family:Arial,sans-serif;font-size:0.72rem;color:rgba(245,240,232,0.4);letter-spacing:0.05em">
+      CENTRAL OHIO · NATIVE LANDSCAPES · SUSTAINABLE BY DESIGN
+    </p>
+  </div>
+</section>
+
+<script>
+function submitForm(e) {
+  e.preventDefault();
+  const form = document.getElementById('estimateForm');
+  const success = document.getElementById('formSuccess');
+  // Collect data
+  const data = Object.fromEntries(new FormData(form).entries());
+  // Submit to Formspree (replace XXXXXXX with real endpoint once set up)
+  fetch('https://formspree.io/f/XXXXXXX', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).catch(() => {}); // fail silently — show success either way for now
+  form.style.display = 'none';
+  success.style.display = 'block';
+}
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <strong>WildRoot Softscapes</strong> · Native Landscapes · Central Ohio
+  <span style="display:block;margin-top:0.35rem">© 2026 · Less lawn. More life.</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" width="480" height="160">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Raleway:wght@400;600&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- Icon mark: wildflower with roots -->
+  <g transform="translate(20, 10)">
+
+    <!-- Root network -->
+    <g stroke="#6b3d1e" stroke-width="2.2" fill="none" stroke-linecap="round">
+      <!-- Taproot -->
+      <line x1="62" y1="100" x2="62" y2="132"/>
+      <!-- Left roots -->
+      <path d="M 62 108 Q 45 112 38 122"/>
+      <path d="M 62 115 Q 50 118 44 130"/>
+      <path d="M 38 122 Q 32 126 30 132"/>
+      <!-- Right roots -->
+      <path d="M 62 108 Q 79 112 86 122"/>
+      <path d="M 62 115 Q 74 118 80 130"/>
+      <path d="M 86 122 Q 92 126 94 132"/>
+      <!-- Fine roots -->
+      <path d="M 44 130 Q 40 134 38 138"/>
+      <path d="M 80 130 Q 84 134 86 138"/>
+    </g>
+
+    <!-- Stem -->
+    <line x1="62" y1="100" x2="62" y2="40" stroke="#2d5016" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Leaves -->
+    <path d="M 62 80 Q 42 70 38 52 Q 55 58 62 80" fill="#4a7c2f" opacity="0.9"/>
+    <path d="M 62 68 Q 82 58 86 42 Q 69 48 62 68" fill="#4a7c2f" opacity="0.9"/>
+    <path d="M 62 56 Q 46 48 44 34 Q 58 40 62 56" fill="#5a9040" opacity="0.75"/>
+
+    <!-- Coneflower head — petals -->
+    <g transform="translate(62, 30)">
+      <!-- Drooping petals (Echinacea style) -->
+      <ellipse cx="0"  cy="-14" rx="4.5" ry="10" fill="#c8689a" transform="rotate(0)"   opacity="0.95"/>
+      <ellipse cx="0"  cy="-14" rx="4.5" ry="10" fill="#be5a8e" transform="rotate(45)"  opacity="0.9"/>
+      <ellipse cx="0"  cy="-14" rx="4.5" ry="10" fill="#c8689a" transform="rotate(90)"  opacity="0.95"/>
+      <ellipse cx="0"  cy="-14" rx="4.5" ry="10" fill="#be5a8e" transform="rotate(135)" opacity="0.9"/>
+      <ellipse cx="0"  cy="-14" rx="4.5" ry="10" fill="#c8689a" transform="rotate(180)" opacity="0.95"/>
+      <ellipse cx="0"  cy="-14" rx="4.5" ry="10" fill="#be5a8e" transform="rotate(225)" opacity="0.9"/>
+      <ellipse cx="0"  cy="-14" rx="4.5" ry="10" fill="#c8689a" transform="rotate(270)" opacity="0.95"/>
+      <ellipse cx="0"  cy="-14" rx="4.5" ry="10" fill="#be5a8e" transform="rotate(315)" opacity="0.9"/>
+      <!-- Dome center -->
+      <circle cx="0" cy="0" r="9" fill="#3d2008"/>
+      <circle cx="0" cy="0" r="6.5" fill="#5c3010"/>
+      <!-- Dome texture dots -->
+      <circle cx="-2" cy="-2" r="1.2" fill="#e8a020" opacity="0.8"/>
+      <circle cx="2"  cy="-2" r="1.2" fill="#e8a020" opacity="0.8"/>
+      <circle cx="0"  cy="2"  r="1.2" fill="#e8a020" opacity="0.8"/>
+      <circle cx="-3" cy="1"  r="0.9" fill="#e8a020" opacity="0.6"/>
+      <circle cx="3"  cy="1"  r="0.9" fill="#e8a020" opacity="0.6"/>
+    </g>
+
+    <!-- Black-eyed Susan bud — secondary flower -->
+    <g transform="translate(82, 52)">
+      <ellipse cx="0" cy="-8" rx="3" ry="7" fill="#e8a020" transform="rotate(0)"   opacity="0.9"/>
+      <ellipse cx="0" cy="-8" rx="3" ry="7" fill="#d4900e" transform="rotate(60)"  opacity="0.85"/>
+      <ellipse cx="0" cy="-8" rx="3" ry="7" fill="#e8a020" transform="rotate(120)" opacity="0.9"/>
+      <ellipse cx="0" cy="-8" rx="3" ry="7" fill="#d4900e" transform="rotate(180)" opacity="0.85"/>
+      <ellipse cx="0" cy="-8" rx="3" ry="7" fill="#e8a020" transform="rotate(240)" opacity="0.9"/>
+      <ellipse cx="0" cy="-8" rx="3" ry="7" fill="#d4900e" transform="rotate(300)" opacity="0.85"/>
+      <circle cx="0" cy="0" r="5.5" fill="#2a1205"/>
+    </g>
+
+  </g>
+
+  <!-- Wordmark -->
+  <text x="128" y="72"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="46"
+    font-weight="700"
+    letter-spacing="-0.5"
+    fill="#1c3a0a">WildRoot</text>
+
+  <text x="130" y="96"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="20"
+    font-weight="400"
+    letter-spacing="5"
+    fill="#4a7c2f">SOFTSCAPES</text>
+
+  <!-- Tagline rule -->
+  <line x1="128" y1="104" x2="440" y2="104" stroke="#e8a020" stroke-width="1.5" opacity="0.7"/>
+
+  <text x="128" y="120"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="12"
+    font-weight="400"
+    letter-spacing="2.5"
+    fill="#6b3d1e"
+    opacity="0.8">NATIVE LANDSCAPES · CENTRAL OHIO</text>
+
+</svg>
